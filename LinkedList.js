@@ -109,6 +109,17 @@ export default class LinkedList {
         return -1;
     }
 
+    search(searchFn) {
+        let current = this.head;
+
+        while (current !== null) {
+            if (searchFn(current.value)) return current.value;
+            current = current.next;
+        }
+
+        return null;
+    }
+
     insertAt(value, index) {
         if (index === 0) {
             this.prepend(value);
