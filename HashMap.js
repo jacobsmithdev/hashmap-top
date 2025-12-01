@@ -86,6 +86,11 @@ export default class HashMap {
         return this.#pairs;
     }
 
+    clear() {
+        this.buckets = this.buckets.map(() => new LinkedList());
+        this.#pairs = 0;
+    }
+
     remove(key) {
         const hash = this.hash(key);
         const list = this.buckets[hash];
