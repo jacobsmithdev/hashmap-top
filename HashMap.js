@@ -119,6 +119,20 @@ export default class HashMap {
         return values;
     }
 
+    entries() {
+        const entries = [];
+
+        this.buckets.forEach((list) => {
+            let current = list.head;
+            while (current !== null) {
+                entries.push(current.value);
+                current = current.next;
+            }
+        });
+
+        return entries;
+    }
+
     remove(key) {
         const hash = this.hash(key);
         const list = this.buckets[hash];
