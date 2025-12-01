@@ -70,6 +70,18 @@ export default class HashMap {
         return node.value;
     }
 
+    has(key) {
+        const hash = this.hash(key);
+        const list = this.buckets[hash];
+
+        let current = list.head;
+        while (current !== null) {
+            if (current.value.key === key) return true;
+            current = current.next;
+        }
+        return false;
+    }
+
     length() {
         return this.#pairs;
     }
