@@ -91,6 +91,20 @@ export default class HashMap {
         this.#pairs = 0;
     }
 
+    keys() {
+        const keys = [];
+
+        this.buckets.forEach((list) => {
+            let current = list.head;
+            while (current !== null) {
+                keys.push(current.value.key);
+                current = current.next;
+            }
+        });
+
+        return keys;
+    }
+
     remove(key) {
         const hash = this.hash(key);
         const list = this.buckets[hash];
